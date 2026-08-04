@@ -1,0 +1,18 @@
+/* ── CONTACT BOX ── */
+.contact-box{background:linear-gradient(135deg,var(--cedar) 0%,var(--cedar-light) 100%);border-radius:28px;padding:5rem 4rem;max-width:900px;margin:0 auto;position:relative;overflow:hidden}
+.contact-box::before{content:'';position:absolute;top:-50%;right:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(201,168,76,0.2),transparent 70%);pointer-events:none}
+.contact-box .section-title{color:white;position:relative}
+.contact-box .section-sub{color:rgba(255,255,255,0.75);margin:1rem auto 2.5rem;position:relative}
+.contact-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:1rem;max-width:780px;margin:0 auto;position:relative}
+.contact-form input{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);border-radius:12px;padding:14px 18px;color:white;font-family:var(--body);font-size:0.9rem;transition:border-color .2s,background .2s;outline:none}
+.contact-form input::placeholder{color:rgba(255,255,255,0.5)}
+.contact-form input:focus{border-color:var(--gold);background:rgba(255,255,255,0.18)}
+.btn-submit{background:var(--gold);color:var(--cedar-dark);border:none;padding:14px 24px;border-radius:12px;font-weight:700;font-size:0.9rem;cursor:pointer;font-family:var(--body);white-space:nowrap;transition:all .25s}
+.btn-submit:hover{background:var(--gold-light);transform:translateY(-1px)}
+
+@media(max-width:900px){
+  .contact-form{grid-template-columns:1fr;max-width:400px}
+}
+@media(max-width:640px){
+  .contact-box{padding:3rem 2rem}
+}

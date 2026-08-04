@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Wisper Lebanon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/contact.css">
+<link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="mainNav">
+  <div class="nav-brand">
+    <div class="nav-logo">
+  <img src="images/logo.jpeg" alt="Wisper Lebanon Logo" class="navbar-logo">
+</div>
+    <span class="nav-title" id="navBrand">Wisper Lebanon</span>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" class="active">Home</a>
+    <a href="about.html">About</a>
+    <a href="places.html">Tourist Areas</a>
+    <a href="trips.html">Trips</a>
+    <a href="guides.html" id="guidesNavLink" style="display:none;">Guides</a>
+    <a href="contact.html">Contact</a>
+    <a href="#" class="btn-nav" id="loginBtn" onclick="openAuth('login');return false;">Login</a>
+    <a href="#" class="btn-nav" id="logoutBtn" style="display:none;" onclick="logout();return false;">Logout</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<section id="contact" style="background:var(--warm-white)">
+  <div class="section-header centered reveal">
+    <span class="section-label">Travel Guide</span>
+    <h2 class="section-title">Before You <em>Go</em></h2>
+    <p class="section-sub">Everything you need to know for a smooth, unforgettable trip to Lebanon.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:5rem;max-width:1000px;margin:0 auto 5rem" class="reveal">
+    <div style="background:white;border-radius:16px;padding:1.75rem;border:1px solid rgba(0,0,0,0.06)"><h4 style="font-family:var(--heading);font-size:1.05rem;margin-bottom:0.75rem;color:var(--charcoal)">What is the best time to visit Lebanon?</h4><p style="font-size:0.875rem;color:var(--muted);line-height:1.7">May–June and September–October are ideal — warm days, cool evenings, no crowds. Summer (July–Aug) is busy on the coast; winter brings skiing to the mountains.</p></div>
+    <div style="background:white;border-radius:16px;padding:1.75rem;border:1px solid rgba(0,0,0,0.06)"><h4 style="font-family:var(--heading);font-size:1.05rem;margin-bottom:0.75rem;color:var(--charcoal)">Do I need a visa to enter Lebanon?</h4><p style="font-size:0.875rem;color:var(--muted);line-height:1.7">Citizens of most countries receive a free 1-month visa on arrival. Check the Lebanese Ministry of Foreign Affairs for your specific nationality's requirements.</p></div>
+    <div style="background:white;border-radius:16px;padding:1.75rem;border:1px solid rgba(0,0,0,0.06)"><h4 style="font-family:var(--heading);font-size:1.05rem;margin-bottom:0.75rem;color:var(--charcoal)">What currency is used in Lebanon?</h4><p style="font-size:0.875rem;color:var(--muted);line-height:1.7">USD and Lebanese Pound (LBP) are both widely accepted. ATMs are plentiful in major cities. Keep small bills for market purchases and tips.</p></div>
+    <div style="background:white;border-radius:16px;padding:1.75rem;border:1px solid rgba(0,0,0,0.06)"><h4 style="font-family:var(--heading);font-size:1.05rem;margin-bottom:0.75rem;color:var(--charcoal)">Is Lebanon safe for tourists?</h4><p style="font-size:0.875rem;color:var(--muted);line-height:1.7">Tourist areas are generally safe and welcoming. We continuously monitor conditions and all our trips are guided by licensed local professionals with full insurance coverage.</p></div>
+  </div>
+
+  <div class="contact-box reveal">
+    <span class="section-label" style="color:var(--gold-light)">Get In Touch</span>
+    <h2 class="section-title">Have a Question?</h2>
+    <p class="section-sub">Send us a message and our Lebanon travel experts will get back to you within 24 hours.</p>
+    <form class="contact-form" onsubmit="handleContact(event)">
+      <div><label for="contact_name" style="display:block;color:rgba(255,255,255,0.7);font-size:0.8rem;margin-bottom:0.4rem;font-weight:600">Full Name</label><input type="text" id="contact_name" placeholder="Your name" required></div>
+      <div><label for="contact_subject" style="display:block;color:rgba(255,255,255,0.7);font-size:0.8rem;margin-bottom:0.4rem;font-weight:600">Subject</label><input type="text" id="contact_subject" placeholder="Trip inquiry…" required></div>
+      <div><label for="contact_msg" style="display:block;color:rgba(255,255,255,0.7);font-size:0.8rem;margin-bottom:0.4rem;font-weight:600">Message</label><input type="text" id="contact_msg" placeholder="Tell us more…" required></div>
+      <button type="submit" class="btn-submit" style="align-self:flex-end">Send</button>
+    </form>
+    <div id="contactSuccess" style="display:none;margin-top:1.25rem;background:rgba(255,255,255,0.15);border-radius:12px;padding:1rem;color:white;text-align:center;font-weight:600">Message sent! We'll be in touch within 24 hours.</div>
+  </div>
+</section>
+
+<!-- FOOTER كامل -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-title">Wisper Lebanon</span>
+      <p>We believe Lebanon deserves to be experienced, not just glimpsed. Every journey we craft is an invitation to fall in love with the Pearl of the Mediterranean.</p>
+      <div class="footer-socials">
+        <div class="social-btn" title="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="rgba(255,255,255,0.7)" stroke-width="2" fill="none"/></svg></div>
+        <div class="social-btn" title="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"/></svg></div>
+        <div class="social-btn" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"/></svg></div>
+        <div class="social-btn" title="YouTube"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.4 19.54C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"/></svg></div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="places.html">Tourist Areas</a></li>
+        <li><a href="trips.html">Organized Trips</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Destinations</h5>
+      <ul>
+        <li><a href="#">Jeita Grotto</a></li>
+        <li><a href="#">Baalbek Temples</a></li>
+        <li><a href="#">Cedars of God</a></li>
+        <li><a href="#">Pigeon Rocks</a></li>
+        <li><a href="#">Tyre Beach</a></li>
+        <li><a href="#">Afqa Waterfall</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact Us</h5>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--gold)" fill="none" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>hello@whisperlebanon.com</span>
+      </div>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--gold)" fill="none" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.9 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9a16 16 0 0 0 6.29 6.29l1.09-1.09a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>+961 1 234 567</span>
+      </div>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--gold)" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Mar Elias St, Beirut, Lebanon</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Wisper Lebanon. All rights reserved.</p>
+    <p>Crafted with care for Lebanon's legacy</p>
+  </div>
+</footer>
+
+<!-- AUTH MODAL (يُستخدم في جميع الصفحات) -->
+<div class="auth-overlay" id="authModal">
+  <div class="auth-box">
+    <button class="auth-close" id="authCloseBtn">
+      <svg viewBox="0 0 24 24" width="24" height="24" stroke="white" stroke-width="2" fill="none">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin">Login</button>
+      <button class="auth-tab" id="tabSignup">Sign Up</button>
+    </div>
+
+    <!-- نموذج تسجيل الدخول -->
+    <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+      <h2>Welcome Back</h2>
+      <div class="auth-input">
+        <input type="email" id="loginEmail" required placeholder="Email address">
+      </div>
+      <div class="auth-input">
+        <input type="password" id="loginPass" required placeholder="Password">
+      </div>
+      <div class="form-error" id="loginError"></div>
+      <button type="submit" class="auth-btn">Start Your Journey</button>
+    </form>
+
+    <!-- نموذج التسجيل -->
+    <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+      <h2>Join the Adventure</h2>
+      <div class="auth-input">
+        <input type="text" id="regName" required placeholder="Full Name">
+      </div>
+      <div class="auth-input">
+        <input type="email" id="regEmail" required placeholder="Email address">
+      </div>
+      <div class="auth-input">
+        <input type="password" id="regPass" required placeholder="Password (min. 8 chars)" minlength="8">
+      </div>
+      <div class="form-error" id="registerError"></div>
+      <button type="submit" class="auth-btn">Explore Lebanon</button>
+    </form>
+  </div>
+</div>
+<script src="script.js" defer></script>
+</body>
+</html>

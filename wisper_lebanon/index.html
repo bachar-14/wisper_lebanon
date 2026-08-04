@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wisper Lebanon — Discover the Pearl of the Mediterranean</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/common.css">
+<link rel="stylesheet" href="styles/hero.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="mainNav">
+  <div class="nav-brand">
+    <div class="nav-logo">
+  <img src="images/logo.jpeg" alt="Wisper Lebanon Logo" class="navbar-logo">
+</div>
+    <span class="nav-title" id="navBrand">Wisper Lebanon</span>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" class="active">Home</a>
+    <a href="about.html">About</a>
+    <a href="places.html">Tourist Areas</a>
+    <a href="trips.html">Trips</a>
+    <a href="guides.html" id="guidesNavLink" style="display:none;">Guides</a>
+    <a href="contact.html">Contact</a>
+    <a href="#" class="btn-nav" id="loginBtn" onclick="openAuth('login');return false;">Login</a>
+    <a href="#" class="btn-nav" id="logoutBtn" style="display:none;" onclick="logout();return false;">Logout</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<!-- ═══════════ HERO PREMIUM ═══════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-pattern"></div>
+
+  <!-- معرض الصور (يُملأ عبر JavaScript) -->
+  <div class="hero-slideshow" id="heroSlideshow"></div>
+
+  <!-- شريط التقدم الأبيض – أسفل الصفحة -->
+  <div class="hero-progress">
+    <div class="hero-progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- المعاينات الأفقية – فوق شريط التقدم -->
+  <div class="hero-thumbnails" id="thumbnailsPanel"></div>
+
+  <!-- المحتوى النصي -->
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Discover Lebanon
+    </div>
+    <h1>Where <em>Ancient</em><br>Meets Eternal</h1>
+    <p class="hero-sub">From cedar‑crowned mountains to sun‑drenched Mediterranean shores – Lebanon holds 7,000 years of civilization in every stone, every valley, every horizon.</p>
+    <div class="hero-ctas">
+      <a href="places.html" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Explore Places
+      </a>
+      <a href="trips.html" class="btn-outline">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.9 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9a16 16 0 0 0 6.29 6.29l1.09-1.09a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        View Trips
+      </a>
+    </div>
+  </div>
+
+  <!-- مؤشر التمرير (اختياري) -->
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+<!-- ═══════════ TRAVEL MOOD WALL ═══════════ -->
+<section class="mood-wall">
+  <div class="mood-grid">
+    <!-- Peace -->
+    <div class="mood-item mood-peace reveal stagger-1">
+      <img src="images/Cedars of God.jpg" alt="" class="mood-img float" loading="lazy">
+      <div class="mood-overlay"></div>
+      <span class="mood-label">Peace</span>
+    </div>
+    <!-- Adventure -->
+    <div class="mood-item mood-adventure reveal stagger-2">
+      <img src="images/Baalbek Temples.webp" alt="" class="mood-img float" loading="lazy">
+      <div class="mood-overlay"></div>
+      <span class="mood-label">Adventure</span>
+    </div>
+    <!-- Luxury -->
+    <div class="mood-item mood-luxury reveal stagger-3">
+      <img src="images/Zaitunay Bay.jpg" alt="" class="mood-img float" loading="lazy">
+      <div class="mood-overlay"></div>
+      <span class="mood-label">Luxury</span>
+    </div>
+    <!-- Night Life -->
+    <div class="mood-item mood-nightlife reveal stagger-4">
+      <img src="images/Beirut Souks.jpg" alt="" class="mood-img float" loading="lazy">
+      <div class="mood-overlay"></div>
+      <span class="mood-label">Night Life</span>
+    </div>
+    <!-- Nature -->
+    <div class="mood-item mood-nature reveal stagger-5">
+      <img src="images/Qadisha Valley.webp" alt="" class="mood-img float" loading="lazy">
+      <div class="mood-overlay"></div>
+      <span class="mood-label">Nature</span>
+    </div>
+  </div>
+</section>
+<!-- ═══════════ LEBANON TRAVEL STORIES WALL ═══════════ -->
+<section class="stories-wall">
+  <div class="section-header centered reveal">
+    <span class="section-label">Travel Memories</span>
+    <h2 class="section-title" style="color:white;">Lebanon <em style="color:var(--gold-light);">Travel Stories</em></h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.6);">Real moments captured by our explorers across Lebanon</p>
+  </div>
+
+  <div id="storiesContainer" class="stories-container">
+    <div class="stories-loader">Loading stories…</div>
+  </div>
+</section>
+
+<!-- FOOTER كامل -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-title">Wisper Lebanon</span>
+      <p>We believe Lebanon deserves to be experienced, not just glimpsed. Every journey we craft is an invitation to fall in love with the Pearl of the Mediterranean.</p>
+      <div class="footer-socials">
+        <div class="social-btn" title="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="rgba(255,255,255,0.7)" stroke-width="2" fill="none"/></svg>
+        </div>
+        <div class="social-btn" title="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"/></svg>
+        </div>
+        <div class="social-btn" title="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"/></svg>
+        </div>
+        <div class="social-btn" title="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.4 19.54C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="places.html">Tourist Areas</a></li>
+        <li><a href="trips.html">Organized Trips</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Destinations</h5>
+      <ul>
+        <li><a href="#">Jeita Grotto</a></li>
+        <li><a href="#">Baalbek Temples</a></li>
+        <li><a href="#">Cedars of God</a></li>
+        <li><a href="#">Pigeon Rocks</a></li>
+        <li><a href="#">Tyre Beach</a></li>
+        <li><a href="#">Afqa Waterfall</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact Us</h5>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--gold)" fill="none" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>hello@whisperlebanon.com</span>
+      </div>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--gold)" fill="none" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.9 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9a16 16 0 0 0 6.29 6.29l1.09-1.09a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>+961 1 234 567</span>
+      </div>
+      <div class="footer-contact-item">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--gold)" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Mar Elias St, Beirut, Lebanon</span>
+      </div>
+    </div>
+  </div>
+ 
+</footer>
+
+<!-- MODALS كاملة -->
+<div class="auth-overlay" id="authModal">
+  <div class="auth-box">
+    <button class="auth-close" id="authCloseBtn">
+      <svg viewBox="0 0 24 24" width="24" height="24" stroke="white" stroke-width="2" fill="none">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin">Login</button>
+      <button class="auth-tab" id="tabSignup">Sign Up</button>
+    </div>
+
+    <!-- نموذج تسجيل الدخول -->
+    <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+      <h2>Welcome Back</h2>
+      <div class="auth-input">
+        <input type="email" id="loginEmail" required placeholder="Email address">
+      </div>
+      <div class="auth-input">
+        <input type="password" id="loginPass" required placeholder="Password">
+      </div>
+      <div class="form-error" id="loginError"></div>
+      <button type="submit" class="auth-btn">Start Your Journey</button>
+    </form>
+
+    <!-- نموذج التسجيل -->
+    <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+      <h2>Join the Adventure</h2>
+      <div class="auth-input">
+        <input type="text" id="regName" required placeholder="Full Name">
+      </div>
+      <div class="auth-input">
+        <input type="email" id="regEmail" required placeholder="Email address">
+      </div>
+      <div class="auth-input">
+        <input type="password" id="regPass" required placeholder="Password (min. 8 chars)" minlength="8">
+      </div>
+      <div class="form-error" id="registerError"></div>
+      <button type="submit" class="auth-btn">Explore Lebanon</button>
+    </form>
+  </div>
+</div>
+
+<div class="booking-overlay" id="bookingModal" onclick="closeBookingModal(event)">
+  <div class="booking-box">
+    <div class="booking-header">
+      <button class="booking-close" onclick="document.getElementById('bookingModal').classList.remove('active')"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      <h2>Book Your Trip</h2>
+      <p id="bookingTripName">Selected trip</p>
+      <div class="booking-steps">
+        <div class="bstep active" id="bstep1"><div class="bstep-num">1</div><span>Details</span></div>
+        <div class="bstep" id="bstep2"><div class="bstep-num">2</div><span>Payment</span></div>
+        <div class="bstep" id="bstep3"><div class="bstep-num">3</div><span>Confirm</span></div>
+      </div>
+    </div>
+    <div class="booking-body">
+      <div class="step-panel active" id="stepPanel1">
+        <div class="form-group"><label for="bkName">Full Name</label><input type="text" id="bkName" placeholder="As on ID"></div>
+        <div class="form-row">
+          <div class="form-group"><label for="bkPhone">Phone Number</label><input type="tel" id="bkPhone" placeholder="+961 ..."></div>
+          <div class="form-group"><label for="bkEmerg">Emergency Contact</label><input type="tel" id="bkEmerg" placeholder="+961 ..."></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="bkPeople">Number of People</label><input type="number" id="bkPeople" min="1" max="20" placeholder="1"></div>
+          <div class="form-group"><label for="bkPickup">Pickup Location</label>
+            <select id="bkPickup">
+              <option value="">Select pickup point</option>
+              <option value="halba">Halba Square</option>
+              <option value="abdeh">Abdeh Square</option>
+              <option value="nour">Al-Nour Square (Tripoli)</option>
+              <option value="martyrs">Martyrs' Square (Beirut)</option>
+              <option value="hamra">Hamra Street (Beirut)</option>
+              <option value="jounieh">Jounieh Roundabout</option>
+              <option value="sidon">Sidon City Center</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-next" onclick="goToStep(2)">Continue to Payment</button>
+      </div>
+      <div class="step-panel" id="stepPanel2">
+        <p style="color:var(--muted);font-size:0.875rem;margin-bottom:1.5rem">Choose your preferred payment method:</p>
+        <div class="payment-methods">
+          <div class="payment-method selected" onclick="selectPayment(this,'cash')"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><span>Cash</span></div>
+          <div class="payment-method" onclick="selectPayment(this,'card')"><svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 3H8a2 2 0 0 0-2 2v2h12V5a2 2 0 0 0-2-2z"/></svg><span>Credit Card</span></div>
+          <div class="payment-method" onclick="selectPayment(this,'whatsapp')"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>WhatsApp Pay</span></div>
+        </div>
+        <div class="form-group"><label for="bkNotes">Special Notes (optional)</label><input type="text" id="bkNotes" placeholder="Dietary needs, accessibility requirements…"></div>
+        <button class="btn-next" onclick="submitBooking()">Confirm Booking</button>
+      </div>
+      <div class="step-panel" id="stepPanel3">
+        <div class="success-state">
+          <div class="success-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <h3 style="font-family:var(--heading);font-size:1.6rem;margin-bottom:0.5rem">Booking Confirmed!</h3>
+          <p style="color:var(--muted);font-size:0.95rem;margin-bottom:1.5rem">Your adventure is booked. Check your email for confirmation details.</p>
+          <div style="background:var(--cream);border-radius:12px;padding:1.25rem;text-align:left;margin-bottom:1.5rem">
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem"><span style="font-size:0.85rem;color:var(--muted)">Booking ID</span><strong style="font-size:0.85rem">#WL-<span id="bookingId"></span></strong></div>
+            <div style="display:flex;justify-content:space-between"><span style="font-size:0.85rem;color:var(--muted)">Trip</span><strong style="font-size:0.85rem" id="confirmedTrip"></strong></div>
+          </div>
+          <button class="btn-next" onclick="document.getElementById('bookingModal').classList.remove('active')">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+<script src="hero-slideshow.js" defer></script>
+</body>
+</html>

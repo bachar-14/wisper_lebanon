@@ -1,0 +1,211 @@
+/* ═══════════════
+   PREMIUM TRIPS SHOWCASE
+   ═══════════════ */
+.trips-premium {
+  padding: 6rem 5vw;
+  background: linear-gradient(180deg, var(--cream) 0%, #fff 100%);
+}
+
+.trips-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 2rem auto 0;
+}
+
+/* Horizontal card */
+.trip-card {
+  display: flex;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.trip-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.1);
+}
+
+/* Left image */
+.trip-image {
+  flex: 0 0 42%;
+  min-height: 260px;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.5s ease;
+}
+
+.trip-card:hover .trip-image {
+  transform: scale(1.04);
+}
+
+/* Right content */
+.trip-content {
+  flex: 1;
+  padding: 2rem 2.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.trip-content h3 {
+  font-family: var(--heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--charcoal);
+}
+
+.trip-dests {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+/* Meta info row */
+.trip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.8rem;
+}
+
+.trip-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.trip-meta-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--cream);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trip-meta-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--cedar);
+  fill: none;
+  stroke-width: 2;
+}
+
+.trip-meta-item div span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.trip-meta-item div strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--charcoal);
+  font-weight: 600;
+}
+
+/* Footer with price & CTA */
+.trip-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+
+.trip-price {
+  font-family: var(--heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+.trip-price span {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.btn-book {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--cedar);
+  color: white;
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.btn-book:hover {
+  background: var(--cedar-light);
+  transform: translateY(-2px);
+}
+
+.btn-book svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.5;
+}
+
+/* Responsive – vertical on mobile */
+@media (max-width: 768px) {
+  .trip-card {
+    flex-direction: column;
+  }
+  .trip-image {
+    flex: 0 0 220px;
+    min-height: auto;
+  }
+  .trip-content {
+    padding: 1.5rem;
+  }
+  .trip-content h3 {
+    font-size: 1.5rem;
+  }
+  .trip-meta {
+    gap: 1rem;
+  }
+}
+/* ═══════════════
+   PREMIUM TRIPS SHOWCASE
+   ═══════════════ */
+.trips-premium {
+  position: relative;
+  padding: 6rem 5vw;
+  background: url('../images/Beaufort Castle.jpg') center/cover no-repeat;
+  blur: 15px;
+  
+}
+
+.trips-premium::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(250, 247, 242, 0.92); /* طبقة كريمية شفافة */
+  z-index: -1;
+}
+
+.trips-premium .section-header,
+.trips-grid {
+  position: relative;
+  z-index: 1;
+}
+
+/* باقي التنسيقات تبقى كما هي دون تغيير */

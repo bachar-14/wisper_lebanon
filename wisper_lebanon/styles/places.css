@@ -1,0 +1,1124 @@
+/* ── PLACES ── */
+/* ═══════════════
+   PLACES – VARIABLES & BASE
+   ═══════════════ */
+:root {
+  --cedar: #1a472a;
+  --cedar-light: #2d6a4f;
+  --cedar-dark: #0f2d1a;
+  --gold: #c9a84c;
+  --gold-light: #e8c96a;
+  --cream: #faf7f2;
+  --warm-white: #fff9f0;
+  --charcoal: #1c1c1e;
+  --muted: #6b7280;
+  --border: rgba(201,168,76,0.2);
+  --heading: 'Playfair Display', serif;
+  --body: 'DM Sans', sans-serif;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.12);
+  --shadow-lg: 0 24px 64px rgba(0,0,0,0.18);
+}
+
+/* ── PLACES GRID ── */
+/* ... (باقي التنسيقات كما هي) ... */
+.places{background:var(--cream)}
+.places-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.place-card{background:white;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-sm);transition:all .35s cubic-bezier(0.16,1,0.3,1);cursor:pointer}
+.place-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.place-card-img{position:relative;aspect-ratio:4/3;overflow:hidden}
+.place-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(0.16,1,0.3,1)}
+.place-card:hover .place-card-img img{transform:scale(1.08)}
+.place-card-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6) 0%,transparent 60%)}
+.place-region{position:absolute;top:1rem;left:1rem;background:rgba(26,71,42,0.9);color:var(--gold-light);padding:4px 12px;border-radius:50px;font-size:0.72rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase}
+.place-card-body{padding:1.5rem}
+.place-card-body h3{font-family:var(--heading);font-size:1.2rem;font-weight:700;margin-bottom:0.5rem;color:var(--charcoal)}
+.place-card-body p{font-size:0.875rem;color:var(--muted);line-height:1.6;margin-bottom:1.25rem}
+.btn-read-more{display:inline-flex;align-items:center;gap:6px;color:var(--cedar);font-weight:600;font-size:0.875rem;transition:gap .2s,color .2s}
+.btn-read-more:hover{color:var(--gold);gap:10px}
+.btn-read-more svg{width:16px;height:16px;stroke:currentColor;fill:none;transition:transform .2s}
+.btn-read-more:hover svg{transform:translateX(2px)}
+.places-cta{text-align:center;margin-top:3rem}
+
+@media(max-width:900px){
+  .places-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .places-grid{grid-template-columns:1fr}
+}
+/* ═══════════════
+   LEBANON ATLAS EXPERIENCE
+   ═══════════════ */
+.atlas-section {
+  padding: 6rem 5vw 2rem;
+  background: radial-gradient(ellipse at 50% 0%, #1a2a1f 0%, #080c08 100%);
+  color: white;
+  overflow: hidden;
+}
+
+.atlas-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+/* حاوية الخريطة */
+.atlas-map {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1.2; /* نسبة طولية مناسبة للبنان */
+}
+
+/* صورة الخريطة الأساسية */
+.map-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.2;
+  filter: invert(1);
+  pointer-events: none;
+}
+
+/* البوابة */
+.portal {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+  z-index: 2;
+}
+
+.portal:hover {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+/* الحلقة المضيئة */
+.portal-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid rgba(201,168,76,0.3);
+  box-shadow: 0 0 20px rgba(201,168,76,0.4);
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+
+.portal:hover .portal-ring {
+  border-color: var(--gold-light);
+  box-shadow: 0 0 35px rgba(201,168,76,0.8);
+}
+
+/* صورة البوابة */
+.portal-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.5);
+  transition: transform 0.5s;
+}
+
+.portal:hover .portal-img {
+  transform: scale(1.08);
+}
+
+/* اسم المنطقة */
+.portal-label {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  color: white;
+  padding: 0.3rem 1rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* مواقع البوابات (تقريبية – يمكن تعديلها) */
+.portal-north {
+  top: 18%;
+  left: 55%;
+}
+
+.portal-bekaa {
+  top: 42%;
+  left: 72%;
+}
+
+.portal-mount {
+  top: 35%;
+  left: 48%;
+}
+
+.portal-beirut {
+  top: 48%;
+  left: 40%;
+}
+
+.portal-south {
+  top: 65%;
+  left: 50%;
+}
+
+/* لوحة التفاصيل الزجاجية */
+.portal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.portal-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.overlay-card {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 28px;
+  padding: 2rem;
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+  color: white;
+  position: relative;
+  transform: scale(0.9);
+  transition: transform 0.4s ease;
+}
+
+.portal-overlay.active .overlay-card {
+  transform: scale(1);
+}
+
+.overlay-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.overlay-close svg {
+  width: 18px;
+  height: 18px;
+  stroke: white;
+  stroke-width: 2.5;
+}
+
+.overlay-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  margin: 0 auto 1.5rem;
+  border: 2px solid rgba(255,255,255,0.4);
+}
+
+.overlay-title {
+  font-family: var(--heading);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.overlay-desc {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  opacity: 0.85;
+}
+
+.overlay-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.overlay-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.overlay-btn.primary {
+  background: var(--gold);
+  color: var(--cedar-dark);
+  box-shadow: 0 6px 20px rgba(201,168,76,0.4);
+}
+
+.overlay-btn.primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.overlay-btn.secondary {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.overlay-btn.secondary:hover {
+  background: rgba(255,255,255,0.25);
+  transform: translateY(-2px);
+}
+
+/* تجاوب */
+@media (max-width: 768px) {
+  .atlas-map {
+    aspect-ratio: 1 / 1.5;
+  }
+  .portal {
+    width: 70px;
+    height: 70px;
+  }
+  .portal-label {
+    font-size: 0.7rem;
+    bottom: -25px;
+  }
+}
+/* ── VIDEO SECTION ── */
+/* ── PREMIUM VIDEO SECTION (ملء الشاشة بدون تجاوز) ── */
+/* ── PREMIUM VIDEO SECTION (خلفية تمتد خلف النافبار) ── */
+.video-premium {
+  position: relative;
+  height: 100vh;                   /* ارتفاع كامل الشاشة */
+  padding: 0 5vw;                  /* إزالة padding-top، سنضيفه للعنوان */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;                /* لا يسمح بتمرير خارجي */
+  isolation: isolate;
+  box-sizing: border-box;
+}
+
+/* صورة الخلفية – تمتد للأعلى بمقدار 72px لتغطية ما خلف النافبار */
+.video-bg {
+  position: absolute;
+  top: -72px;                      /* يغطي المساحة خلف النافبار */
+  left: 0;
+  right: 0;
+  height: calc(100% + 72px);      /* يملأ القسم + ارتفاع النافبار */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: brightness(0.35) saturate(0.9);
+  z-index: 0;
+}
+
+/* طبقة التعتيم تمتد أيضًا */
+
+/* رأس القسم – نضيف padding-top ليدفع المحتوى تحت النافبار */
+
+
+/* باقي التنسيقات تبقى كما هي دون تغيير */
+
+/* صورة الخلفية */
+.video-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: brightness(0.35) saturate(0.9);
+  z-index: 0;
+}
+
+/* طبقة داكنة فوق الخلفية */
+.video-bg-overlay {
+  position: absolute;
+  top: -72px;
+  left: 0;
+  right: 0;
+  height: calc(100% + 72px);
+  background: linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.75) 100%);
+  z-index: 0;
+}
+
+
+/* رأس القسم */
+.video-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding-top: calc(72px + 2rem);  /* يدفع العنوان أسفل النافبار */
+  margin-bottom: 1.5rem;
+  color: white;
+  flex-shrink: 0;
+}
+
+.video-tagline {
+  display: inline-block;
+  font-family: var(--body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(4px);
+  padding: 0.3rem 1.2rem;
+  border-radius: 50px;
+  margin-bottom: 0.8rem;
+  opacity: 0;
+  animation: fadeInUp 1s ease 0.1s forwards;
+}
+
+.video-heading {
+  font-family: var(--heading);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1.15;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.6);
+  margin-bottom: 0.6rem;
+}
+
+.video-heading em {
+  font-style: italic;
+  color: var(--gold-light);
+  position: relative;
+}
+
+.video-heading em::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gold-light);
+  opacity: 0.5;
+}
+
+.video-subtitle {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.75);
+  max-width: 550px;
+  margin: 0 auto;
+  line-height: 1.5;
+  opacity: 0;
+  animation: fadeInUp 1s ease 0.2s forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* تخطيط العمودين */
+.video-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  flex: 1;                         /* يأخذ المساحة المتبقية */
+  min-height: 0;                   /* ضروري لعدم تجاوز الحجم */
+}
+
+/* العمود الأيسر */
+.video-main-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-height: 0;
+}
+
+.video-main {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+  aspect-ratio: 9 / 16;
+
+  /* القيد المهم: الفيديو لا يتجاوز المساحة المتاحة */
+  max-height: 100%;
+  flex: 1 1 auto;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.video-main video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* زر الصوت */
+.sound-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: all 0.3s;
+}
+
+.sound-toggle:hover {
+  background: rgba(0,0,0,0.8);
+  border-color: var(--gold-light);
+  transform: scale(1.05);
+}
+
+/* تراكب النص */
+.video-main-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.2rem;
+  background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, transparent 70%);
+  color: white;
+  z-index: 1;
+}
+
+.video-location {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 0.2rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.video-title {
+  font-family: var(--heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-shadow: 0 2px 15px rgba(0,0,0,0.6);
+}
+
+/* صندوق الوصف */
+.video-description {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.95);
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  flex-shrink: 0;
+}
+
+/* العمود الأيمن: قائمة قابلة للتمرير داخلياً فقط */
+.video-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  overflow-y: auto;
+  padding-right: 0.3rem;
+  min-height: 0;
+  /* الشريط الجانبي لا يخرج عن الحاوية */
+  max-height: 100%;
+}
+
+.video-stack::-webkit-scrollbar { width: 4px; }
+.video-stack::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 4px; }
+.video-stack::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+
+.card-small {
+  display: flex;
+  gap: 0.7rem;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 0.7rem;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.card-small:hover {
+  background: rgba(255,255,255,0.18);
+  transform: scale(1.03);
+  border-color: var(--gold-light);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.card-thumb { width: 70px; height: 100px; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.card-info { display: flex; flex-direction: column; justify-content: center; }
+
+.card-title {
+  font-family: var(--heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.15rem;
+}
+
+.card-location {
+  font-size: 0.7rem;
+  color: var(--gold-light);
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+/* تجاوب الجوال */
+@media (max-width: 900px) {
+  .video-premium { height: auto; min-height: 100vh; padding: 3rem 5vw; }
+  .video-layout { grid-template-columns: 1fr; grid-template-rows: auto auto; min-height: auto; }
+  .video-main { aspect-ratio: 16 / 9; max-height: 60vh; }
+  .video-stack { flex-direction: row; overflow-x: auto; max-height: none; gap: 0.8rem; padding-bottom: 1rem; }
+  .card-small { flex-direction: column; width: 150px; }
+  .card-thumb { width: 100%; height: 170px; }
+}
+/* ── WHY SECTION ── */
+.why-section {
+  padding: 5rem 5vw;
+  background: var(--warm-white);
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.why-card {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.why-card h3 {
+  font-family: var(--heading);
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  color: var(--charcoal);
+}
+
+.why-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .video-grid {
+    grid-template-columns: 1fr;      /* single column on mobile */
+  }
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ═══════════════
+   LEBANON SPEAKS
+   ═══════════════ */
+.lebanon-speaks {
+  background: #f9f6f0;
+  padding: 6rem 0;
+  overflow: hidden;
+}
+
+.speaks-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5vw;
+}
+
+.voice-block {
+  display: flex;
+  align-items: center;
+  gap: 5rem;
+  margin-bottom: 8rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.voice-block.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.voice-block.reverse {
+  flex-direction: row-reverse;
+}
+
+.voice-text {
+  flex: 1;
+}
+
+.voice-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.2;
+  color: #1c1c1e;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.voice-title em {
+  font-style: italic;
+  color: #c9a84c; /* الذهبي */
+}
+
+.voice-title::before {
+  content: '';
+  position: absolute;
+  left: -1.5rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 4px;
+  background: linear-gradient(to bottom, #c9a84c, transparent);
+  border-radius: 2px;
+}
+
+.voice-desc {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #6b7280;
+  max-width: 500px;
+}
+
+.voice-visual {
+  flex: 1;
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 30px 40px rgba(0,0,0,0.1);
+}
+
+.voice-visual img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.voice-visual:hover img {
+  transform: scale(1.05);
+}
+
+/* تجاوب */
+@media (max-width: 900px) {
+  .voice-block {
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 5rem;
+  }
+
+  .voice-block.reverse {
+    flex-direction: column;
+  }
+
+  .voice-title {
+    font-size: 2rem;
+  }
+
+  .voice-title::before {
+    left: -1rem;
+  }
+}
+/* ── DYNAMIC PLACES GRID ── */
+.places-dynamic {
+  padding: 6rem 5vw;
+  background: var(--cream);
+}
+
+.places-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+/* بطاقة المكان */
+.place-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s;
+  cursor: pointer;
+}
+
+.place-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.place-card-img {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+
+.place-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+
+.place-card:hover .place-card-img img {
+  transform: scale(1.08);
+}
+
+.place-card-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
+}
+
+.place-region {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(26,71,42,0.9);
+  color: var(--gold-light);
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.place-card-body {
+  padding: 1.5rem;
+}
+
+.place-card-body h3 {
+  font-family: var(--heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--charcoal);
+}
+
+.place-card-body p {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.btn-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cedar);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: gap 0.2s, color 0.2s;
+  cursor: pointer;
+}
+
+.btn-read-more:hover {
+  color: var(--gold);
+  gap: 10px;
+}
+
+.btn-read-more svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  transition: transform 0.2s;
+}
+
+.btn-read-more:hover svg {
+  transform: translateX(2px);
+}
+
+.loading-msg {
+  text-align: center;
+  color: var(--muted);
+  padding: 2rem;
+}
+
+.loading-msg.error {
+  color: red;
+}/* ═══════════════════════════════════════════════════════
+   LEBANON MAP OF CURIOSITY — LEAFLET MAP STYLES
+   ═══════════════════════════════════════════════════════ */
+
+.lmc-section {
+  position: relative;
+  padding: 90px 24px 110px;
+  background: #0e1118;
+  overflow: hidden;
+}
+
+.lmc-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,160,80,0.35), transparent);
+}
+/* ═══════════════════════════════════════════════════════
+   LEBANON MAP OF CURIOSITY — LEAFLET MAP STYLES
+   ═══════════════════════════════════════════════════════ */
+
+.lmc-section {
+  position: relative;
+  padding: 90px 24px 110px;
+  background: #0e1118;
+  overflow: hidden;
+}
+
+/* Subtle ambient top glow */
+.lmc-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,160,80,0.35), transparent);
+}
+
+/* ── Header ─────────────────────────────── */
+.lmc-header {
+  text-align: center;
+  margin-bottom: 52px;
+  position: relative;
+  z-index: 1;
+}
+
+.lmc-eyebrow {
+  display: inline-block;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(200,160,80,0.75);
+  margin-bottom: 14px;
+}
+
+.lmc-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(30px, 5vw, 50px);
+  font-weight: 400;
+  color: rgba(255,248,230,0.95);
+  margin: 0 0 14px;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.lmc-subtitle {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  color: rgba(255,255,255,0.32);
+  margin: 0;
+  font-style: italic;
+}
+
+/* ── Map Container ───────────────────────── */
+.lmc-map-container {
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(200,160,80,0.15);
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,0.4),
+    0 24px 80px rgba(0,0,0,0.55),
+    0 0 60px rgba(200,160,80,0.04) inset;
+  position: relative;
+}
+
+#lmc-leaflet-map {
+  height: 520px;
+  width: 100%;
+  background: #1a1e28;
+}
+
+/* Force Leaflet tiles to have a subtle dark tint */
+#lmc-leaflet-map .leaflet-tile {
+  filter: brightness(0.82) saturate(0.7) hue-rotate(5deg);
+}
+
+/* ── Custom Marker ───────────────────────── */
+.lmc-marker {
+  position: relative;
+  cursor: pointer;
+}
+
+.lmc-marker-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(210,170,80,0.95);
+  box-shadow:
+    0 0 0 3px rgba(210,170,80,0.25),
+    0 0 14px rgba(210,170,80,0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lmc-marker:hover .lmc-marker-dot {
+  transform: scale(1.4);
+  box-shadow:
+    0 0 0 5px rgba(210,170,80,0.18),
+    0 0 22px rgba(210,170,80,0.55);
+}
+
+.lmc-marker-ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(210,170,80,0.4);
+  animation: lmcRing 2.4s ease-out infinite;
+}
+
+@keyframes lmcRing {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(2.6); opacity: 0;   }
+}
+
+/* ── Leaflet Popup Override ──────────────── */
+.leaflet-popup-content-wrapper {
+  background: #12151f !important;
+  border: 1px solid rgba(200,160,80,0.22) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.65) !important;
+  padding: 0 !important;
+  overflow: hidden;
+  min-width: 240px;
+}
+
+.leaflet-popup-tip-container { display: none !important; }
+.leaflet-popup-close-button {
+  color: rgba(255,255,255,0.4) !important;
+  font-size: 18px !important;
+  top: 10px !important;
+  right: 12px !important;
+  z-index: 10;
+  transition: color 0.15s;
+}
+.leaflet-popup-close-button:hover {
+  color: rgba(255,255,255,0.9) !important;
+  background: none !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  width: auto !important;
+}
+
+/* ── Popup Card ──────────────────────────── */
+.lmc-popup {
+  font-family: Georgia, 'Times New Roman', serif;
+  width: 260px;
+}
+
+.lmc-popup-img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  display: block;
+  opacity: 0.82;
+}
+
+.lmc-popup-body {
+  padding: 16px 18px 18px;
+}
+
+.lmc-popup-region {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(210,170,80,0.72);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.lmc-popup-name {
+  font-size: 18px;
+  font-weight: 400;
+  color: rgba(255,248,230,0.95);
+  margin: 0 0 10px;
+  line-height: 1.2;
+}
+
+.lmc-popup-desc {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.45);
+  font-style: italic;
+  margin: 0 0 14px;
+}
+
+.lmc-popup-btn {
+  display: inline-block;
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(210,170,80,0.85);
+  border: 1px solid rgba(210,170,80,0.3);
+  padding: 7px 14px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  cursor: pointer;
+  background: transparent;
+}
+
+.lmc-popup-btn:hover {
+  background: rgba(210,170,80,0.12);
+  color: rgba(210,170,80,1);
+}
+
+/* ═══════════════════════════════════════════════════════
+   END MAP OF CURIOSITY STYLES
+   ═══════════════════════════════════════════════════════ */
+/* باقي الأنماط كما هي */
+/* ... تابع الأنماط حتى نهاية الملف */
